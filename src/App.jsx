@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 import "./index.css";
 import profilePicture from "./assets/profile.jpg";
@@ -7,13 +6,14 @@ import profilePicture from "./assets/profile.jpg";
 const projects = [
   {
     number: "01",
-    name: "EthioMarket",
-    type: "E-commerce Marketplace",
+    name: "Smart library & Book Cafe System",
+    type: "Smart Library & Book Cafe",
     description:
       "A marketplace concept designed to connect sellers and customers in Ethiopia and internationally, with product browsing and a seller-focused experience.",
     technologies: ["React", "Node.js", "Express", "MongoDB"],
     status: "In progress",
-    link: "https://github.com/wubalemkifle6-pixel/Ethiomarket",
+    link: "https://github.com/wubalemkifle6-pixel/smart-library-caf-system",
+    liveDemo: "https://smart-library-caf-system-t37b.vercel.app/",
   },
   {
     number: "02",
@@ -38,26 +38,38 @@ const projects = [
 ];
 
 const skills = [
-  { name: "Java", category: "Programming", percent: 75 },
-  { name: "JavaScript", category: "Programming", percent: 70 },
-  { name: "React", category: "Frontend", percent: 65 },
-  { name: "HTML", category: "Frontend", percent: 85 },
-  { name: "CSS3", category: "Frontend", percent: 80 },
-  { name: "Node.js", category: "Backend basics", percent: 55 },
-  { name: "Express.js", category: "Backend basics", percent: 50 },
-  { name: "MongoDB", category: "Database", percent: 60 },
-  { name: "MySQL", category: "Database", percent: 70 },
-  { name: "Git & GitHub", category: "Tools", percent: 65 },
-  { name: "Java RMI", category: "Distributed systems", percent: 60 },
+  { name: "Java", category: "Programming", percent: 95, logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
+  { name: "JavaScript", category: "Programming", percent: 89, logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
+  { name: "React", category: "Frontend", percent: 90, logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+  { name: "HTML", category: "Frontend", percent: 99, logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
+  { name: "CSS3", category: "Frontend", percent: 95, logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
+  { name: "Node.js", category: "Backend basics", percent: 89, logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
+  { name: "Express.js", category: "Backend basics", percent: 85, logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" },
+  { name: "MongoDB", category: "Database", percent: 90, logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" },
+  { name: "MySQL", category: "Database", percent: 98, logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
+  { name: "Git & GitHub", category: "Tools", percent: 99, logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
+  { name: "Java RMI", category: "Distributed systems", percent: 85, logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
 ];
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem("portfolio-theme") || "dark";
+  });
   const [sending, setSending] = useState(false);
   const [formStatus, setFormStatus] = useState("");
   const [emailSent, setEmailSent] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark");
+  };
 
   const handleContactSubmit = async (event) => {
     // Stop the browser from opening a blank page.
@@ -109,6 +121,7 @@ function App() {
   };
 
   return (
+    
     <>
       <header className="site-header">
         <nav className="navbar container" aria-label="Main navigation">
@@ -142,6 +155,17 @@ function App() {
             >
               Contact me ↗
             </a>
+          <button
+            className="theme-toggle"
+            type="button"
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+          >
+            <span aria-hidden="true">{theme === "dark" ? "☀️" : "🌙"}</span>
+            <span className="theme-toggle-label">{theme === "dark" ? "Light" : "Dark"} mode</span>
+          </button>
+
           </div>
         </nav>
       </header>
@@ -397,7 +421,22 @@ function App() {
                 <article className="skill-card" key={skill.name}>
                   <div className="skill-heading">
                     <div>
-                      <h3>{skill.name}</h3>
+                      <h3>
+                        <img
+                          src={skill.logo}
+                          alt=""
+                          aria-hidden="true"
+                          loading="lazy"
+                          style={{
+                            width: "24px",
+                            height: "24px",
+                            objectFit: "contain",
+                            verticalAlign: "middle",
+                            marginRight: "9px",
+                          }}
+                        />
+                        {skill.name}
+                      </h3>
                       <p>{skill.category}</p>
                     </div>
 
@@ -471,14 +510,29 @@ function App() {
                     ))}
                   </div>
 
-                  <a
-                    className="project-link"
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    View on GitHub <span>↗</span>
-                  </a>
+                  <div className="project-actions">
+                    {project.liveDemo && (
+                      <a
+                        className="project-link"
+                        href={project.liveDemo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Live Demo <span>↗</span>
+                      </a>
+                    )}
+
+                    {project.link && (
+                      <a
+                        className="project-link"
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        View on GitHub <span>↗</span>
+                      </a>
+                    )}
+                  </div>
                 </article>
               ))}
             </div>
