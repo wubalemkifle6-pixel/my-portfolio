@@ -1,16 +1,21 @@
+
 import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 import "./index.css";
 import profilePicture from "./assets/profile.jpg";
+import libraryImage from "./assets/projects/library.png";
+import schoolImage from "./assets/projects/school.png";
+import sydroImage from "./assets/projects/sydro.png";
 
 const projects = [
   {
     number: "01",
-    name: "Smart library & Book Cafe System",
+    name: "Smart Library & Book Cafe System",
     type: "Smart Library & Book Cafe",
+    image: libraryImage,
     description:
-      "A marketplace concept designed to connect sellers and customers in Ethiopia and internationally, with product browsing and a seller-focused experience.",
-    technologies: ["React", "Node.js", "Express", "MongoDB"],
+      "A library and café management system designed to manage books, members, borrowing activities, and café services.",
+    technologies: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle"],
     status: "In progress",
     link: "https://github.com/wubalemkifle6-pixel/smart-library-caf-system",
     liveDemo: "https://smart-library-caf-system-t37b.vercel.app/",
@@ -19,23 +24,26 @@ const projects = [
     number: "02",
     name: "School Management System",
     type: "Academic Project",
+    image: schoolImage,
     description:
-      "A student management application concept for handling student records, administrator approval, and role-based access.",
+      "A student management application for handling student records, administrator approval, and role-based access.",
     technologies: ["HTML", "CSS", "JavaScript", "MySQL"],
     status: "Academic project",
-  link: "https://github.com/wubalemkifle6-pixel/SMS",
+    link: "https://github.com/wubalemkifle6-pixel/SMS",
   },
   {
     number: "03",
     name: "Sydro Application",
     type: "Distributed Systems",
+    image: sydroImage,
     description:
-      "A group software project exploring Java RMI and client-server communication, with media-related functionality.",
+      "A group software project exploring Java RMI and client-server communication.",
     technologies: ["Java", "RMI", "Windows Server"],
     status: "Group project",
     link: "https://github.com/wubalemkifle6-pixel/sydro",
   },
 ];
+
 
 const skills = [
   { name: "Java", category: "Programming", percent: 95, logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
@@ -62,49 +70,53 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  // Apply the selected theme.
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem("portfolio-theme", theme);
   }, [theme]);
 
-useEffect(() => {
-  const animatedElements = document.querySelectorAll(
-    ".hero-content, .hero-visual, .section-heading, .about-card, .detail-card, .skill-card, .project-card, .github-callout, .education-card, .contact-info, .contact-form"
-  );
+  // Animate sections whenever they enter or leave the screen.
+  useEffect(() => {
+    const animatedElements = document.querySelectorAll(
+      ".hero-content, .hero-visual, .section-heading, .about-card, .detail-card, .skill-card, .project-card, .github-callout, .education-card, .contact-info, .contact-form"
+    );
 
-  animatedElements.forEach((element) => {
-    element.classList.add("reveal");
-  });
+    animatedElements.forEach((element) => {
+      element.classList.add("reveal");
+    });
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-        } else {
-          entry.target.classList.remove("is-visible");
-        }
-      });
-    },
-    {
-      threshold: 0.12,
-      rootMargin: "0px 0px -40px 0px",
-    }
-  );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+          } else {
+            entry.target.classList.remove("is-visible");
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: "0px 0px -40px 0px",
+      }
+    );
 
-  animatedElements.forEach((element) => {
-    observer.observe(element);
-  });
+    animatedElements.forEach((element) => {
+      observer.observe(element);
+    });
 
-  return () => observer.disconnect();
-}, []);
+    return () => observer.disconnect();
+  }, []);
 
   const toggleTheme = () => {
-    setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark");
+    setTheme((currentTheme) =>
+      currentTheme === "dark" ? "light" : "dark"
+    );
   };
 
+  // Send contact messages using EmailJS.
   const handleContactSubmit = async (event) => {
-    // Stop the browser from opening a blank page.
     event.preventDefault();
 
     if (sending) return;
@@ -153,8 +165,8 @@ useEffect(() => {
   };
 
   return (
-    
     <>
+      {/* HEADER */}
       <header className="site-header">
         <nav className="navbar container" aria-label="Main navigation">
           <a className="brand" href="#home" onClick={closeMenu}>
@@ -180,6 +192,7 @@ useEffect(() => {
             <a href="#skills" onClick={closeMenu}>Skills</a>
             <a href="#projects" onClick={closeMenu}>Projects</a>
             <a href="#education" onClick={closeMenu}>Education</a>
+
             <a
               className="nav-contact"
               href="#contact"
@@ -187,17 +200,21 @@ useEffect(() => {
             >
               Contact me ↗
             </a>
-          <button
-            className="theme-toggle"
-            type="button"
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-          >
-            <span aria-hidden="true">{theme === "dark" ? "☀️" : "🌙"}</span>
-            <span className="theme-toggle-label">{theme === "dark" ? "Light" : "Dark"} mode</span>
-          </button>
 
+            <button
+              className="theme-toggle"
+              type="button"
+              onClick={toggleTheme}
+              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+              title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            >
+              <span aria-hidden="true">
+                {theme === "dark" ? "☀️" : "🌙"}
+              </span>
+              <span className="theme-toggle-label">
+                {theme === "dark" ? "Light" : "Dark"} mode
+              </span>
+            </button>
           </div>
         </nav>
       </header>
@@ -207,27 +224,21 @@ useEffect(() => {
         <section className="hero section" id="home">
           <div className="container hero-grid">
             <div className="hero-content">
-              <div className="availability">
-                <span className="status-dot"></span>
-                I am Wubalem Kifle — Software Engineering student
-              </div>
-
               <p className="eyebrow">
-                HELLO, WELCOME TO MY PORTFOLIO
+                SOFTWARE ENGINEERING STUDENT
               </p>
 
-              <h1>
-                Building ideas into{" "}
-                <span className="gradient-text">
-                  useful software.
-                </span>
+              <h1 className="hero-title hero-name">
+               I am  Wubalem Kifle
               </h1>
 
+              <h2 className="hero-tagline">
+                Building idea into{" "}
+                <span className="gradient-text">useful software</span>
+              </h2>
+
               <p className="hero-description">
-                I&apos;m a Software Engineering student at Wachemo
-                University interested in Java development, web
-                technologies, databases, and building practical
-                software projects.
+               I'm a Software Engineering student at Wachemo University interested in Java development, web technologies, databases, and building practical software projects.
               </p>
 
               <div className="hero-actions">
@@ -255,77 +266,29 @@ useEffect(() => {
               </div>
             </div>
 
-            <div className="hero-visual">
-              <div className="visual-glow"></div>
+            {/* CIRCULAR PROFILE PHOTO */}
+            <div className="hero-visual profile-hero-visual">
+              <div className="profile-hero-card">
+                <div
+                  className="profile-hero-glow"
+                  aria-hidden="true"
+                ></div>
 
-              <div className="code-window">
-                <div className="window-bar">
-                  <span className="window-dot red"></span>
-                  <span className="window-dot yellow"></span>
-                  <span className="window-dot green"></span>
-                  <span className="window-title">developer.java</span>
-                </div>
+                <img
+                  src={profilePicture}
+                  alt="Wubalem Kifle"
+                  className="hero-profile-photo"
+                />
 
-                <div className="code-content">
-                  <p>
-                    <span className="code-purple">public class</span>{" "}
-                    <span className="code-yellow">Developer</span> {"{"}
-                  </p>
-
-                  <p className="indent">
-                    <span className="code-purple">String</span> name ={" "}
-                    <span className="code-green">
-                      &quot;Wubalem Kifle&quot;
-                    </span>;
-                  </p>
-
-                  <p className="indent">
-                    <span className="code-purple">String</span> focus ={" "}
-                    <span className="code-green">
-                      &quot;Java & Web&quot;
-                    </span>;
-                  </p>
-
-                  <p className="indent">
-                    <span className="code-purple">boolean</span> learning ={" "}
-                    <span className="code-orange">true</span>;
-                  </p>
-
-                  <br />
-
-                  <p className="indent">
-                    <span className="code-purple">void</span>{" "}
-                    <span className="code-yellow">build</span>() {"{"}
-                  </p>
-
-                  <p className="indent double-indent">learn();</p>
-                  <p className="indent double-indent">create();</p>
-                  <p className="indent double-indent">improve();</p>
-                  <p className="indent">{"}"}</p>
-                  <p>{"}"}</p>
-
-                  <div className="code-cursor"></div>
-                </div>
-
-                <div className="code-footer">
-                  <span>● Ready to learn</span>
-                  <span>Java</span>
-                </div>
-              </div>
-
-              <div className="floating-card floating-card-top">
-                <span className="floating-icon">{"</>"}</span>
-                <div>
-                  <strong>Clean code</strong>
-                  <small>One step at a time</small>
-                </div>
-              </div>
-
-              <div className="floating-card floating-card-bottom">
-                <span className="floating-icon purple-icon">✦</span>
-                <div>
-                  <strong>Always learning</strong>
-                  <small>Building practical skills</small>
+                <div className="profile-hero-caption">
+                  <span
+                    className="status-dot"
+                    aria-hidden="true"
+                  ></span>
+                  <div>
+                    <strong>Wubalem Kifle</strong>
+                    <small>Software Engineering Student</small>
+                  </div>
                 </div>
               </div>
             </div>
@@ -355,14 +318,6 @@ useEffect(() => {
 
             <div className="about-grid">
               <div className="about-card about-intro">
-                <div className="profile-photo-wrapper">
-                  <img
-                    src={profilePicture}
-                    alt="Wubalem Kifle profile"
-                    className="profile-photo"
-                  />
-                </div>
-
                 <p className="eyebrow">MY STORY</p>
                 <h3>Learning today. Building for tomorrow.</h3>
 
@@ -535,7 +490,18 @@ useEffect(() => {
                   <p className="project-description">
                     {project.description}
                   </p>
-
+{project.image && (
+  <div className="project-preview">
+    <img
+      src={project.image}
+      alt={`${project.name} preview`}
+      loading="lazy"
+    />
+    <div className="project-preview-overlay">
+      View Project
+    </div>
+  </div>
+)}
                   <div className="tech-list">
                     {project.technologies.map((technology) => (
                       <span key={technology}>{technology}</span>
