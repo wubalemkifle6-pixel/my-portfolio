@@ -67,6 +67,38 @@ function App() {
     localStorage.setItem("portfolio-theme", theme);
   }, [theme]);
 
+useEffect(() => {
+  const animatedElements = document.querySelectorAll(
+    ".hero-content, .hero-visual, .section-heading, .about-card, .detail-card, .skill-card, .project-card, .github-callout, .education-card, .contact-info, .contact-form"
+  );
+
+  animatedElements.forEach((element) => {
+    element.classList.add("reveal");
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+        } else {
+          entry.target.classList.remove("is-visible");
+        }
+      });
+    },
+    {
+      threshold: 0.12,
+      rootMargin: "0px 0px -40px 0px",
+    }
+  );
+
+  animatedElements.forEach((element) => {
+    observer.observe(element);
+  });
+
+  return () => observer.disconnect();
+}, []);
+
   const toggleTheme = () => {
     setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark");
   };
