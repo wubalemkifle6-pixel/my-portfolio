@@ -1,0 +1,26 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  background: #080d18;
+  color: #e2e8f0;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+::selection {
+  background: #0284c7;
+  color: white;
+}
