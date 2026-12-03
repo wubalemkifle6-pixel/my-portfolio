@@ -92,7 +92,9 @@ function App() {
 
     async function fetchAnalytics() {
       try {
-        const response = await fetch("/api/analytics");
+const response = await fetch(
+  "https://smart-library-caf-system.vercel.app/api/analytics"
+);
 
         if (!response.ok) {
           throw new Error(
