@@ -6,7 +6,7 @@ import profilePicture from "./assets/profile.jpg";
 import libraryImage from "./assets/projects/library.png";
 import schoolImage from "./assets/projects/school.png";
 import sydroImage from "./assets/projects/sydro.png";
-
+import sqlAnalysisImage from "./assets/projects/sql-analysis-dashboard.png";
 const projects = [
   {
     number: "01",
@@ -42,6 +42,17 @@ const projects = [
     status: "Group project",
     link: "https://github.com/wubalemkifle6-pixel/sydro",
   },
+  {
+  number: "04",
+  name: "Smart Library SQL Analysis",
+  type: "Data Analysis Project",
+image: sqlAnalysisImage,
+  description:
+    "A PostgreSQL data analysis project exploring book inventory, member activity, borrowing patterns, and library performance using SQL queries.",
+  technologies: ["PostgreSQL", "SQL", "Data Analysis"],
+  status: "Completed",
+  link: "https://github.com/wubalemkifle6-pixel/smart-library-sql-analysis",
+},
 ];
 
 
