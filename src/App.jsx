@@ -8,6 +8,7 @@ import schoolImage from "./assets/projects/school.png";
 import sydroImage from "./assets/projects/sydro.png";
 import sqlAnalysisImage from "./assets/projects/sql-analysis-dashboard.png";
 import studentPerformanceImage from "./assets/projects/student-performance.png";
+import financeAIImage from "./assets/projects/finance-ai.png";
 const projects = [
   {
     number: "01",
@@ -65,6 +66,26 @@ image: studentPerformanceImage,
     status: "Deployed",
     link: "https://github.com/wubalemkifle6-pixel/Student_Performance_Prediction",
     liveDemo: "https://studentperformanceprediction-niebuza8vo7zaggxknvdyx.streamlit.app/",
+  },
+  {
+    number: "06",
+    name: "AI Personal Finance Management System",
+    type: "AI & Machine Learning Project",
+    image: financeAIImage,
+    description:
+      "An AI-powered personal finance application that helps users manage income and expenses, automatically predict transaction categories using machine learning, and analyze financial activities through interactive dashboards.",
+    technologies: [
+      "Python",
+      "Streamlit",
+      "SQLite",
+      "Pandas",
+      "Scikit-learn",
+      "Plotly",
+    ],
+    status: "Deployed",
+    link: "https://github.com/wubalemkifle6-pixel/Personal_Finance_Management",
+    liveDemo:
+      "https://personal-finance-management-tpuuvqug46mkypqvbfls87.streamlit.app/",
   },
 ];
 
