@@ -7,6 +7,7 @@ import libraryImage from "./assets/projects/library.png";
 import schoolImage from "./assets/projects/school.png";
 import sydroImage from "./assets/projects/sydro.png";
 import sqlAnalysisImage from "./assets/projects/sql-analysis-dashboard.png";
+import studentPerformanceImage from "./assets/projects/student-performance.png";
 const projects = [
   {
     number: "01",
@@ -46,13 +47,25 @@ const projects = [
   number: "04",
   name: "Smart Library SQL Analysis",
   type: "Data Analysis Project",
-image: sqlAnalysisImage,
+  image: sqlAnalysisImage,
   description:
     "A PostgreSQL data analysis project exploring book inventory, member activity, borrowing patterns, and library performance using SQL queries.",
   technologies: ["PostgreSQL", "SQL", "Data Analysis"],
   status: "Completed",
   link: "https://github.com/wubalemkifle6-pixel/smart-library-sql-analysis",
-},
+  },
+  {
+    number: "05",
+  name: "Student Performance Prediction",
+type: "Machine Learning Project",
+image: studentPerformanceImage,
+    description:
+      "A machine learning application that predicts students' final grades and pass/fail outcomes from academic, family, and lifestyle factors, with supportive recommendations.",
+    technologies: ["Python", "Streamlit", "Pandas", "Scikit-learn"],
+    status: "Deployed",
+    link: "https://github.com/wubalemkifle6-pixel/Student_Performance_Prediction",
+    liveDemo: "https://studentperformanceprediction-niebuza8vo7zaggxknvdyx.streamlit.app/",
+  },
 ];
 
 
