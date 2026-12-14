@@ -45,18 +45,19 @@ const projects = [
     link: "https://github.com/wubalemkifle6-pixel/sydro",
 
   },
+ 
   {
-  number: "04",
-  name: "Smart Library SQL Analysis",
-  type: "Data Analysis Project",
-  image: sqlAnalysisImage,
-  description:
-    "A PostgreSQL data analysis project exploring book inventory, member activity, borrowing patterns, and library performance using SQL queries.",
-  technologies: ["PostgreSQL", "SQL", "Data Analysis"],
-  status: "Completed",
-  link: "https://github.com/wubalemkifle6-pixel/smart-library-sql-analysis",
+    number: "07",
+    name: "Smart Library Dashboard",
+    type: "Library Analytics Dashboard",
+    description:
+      "An interactive dashboard for analyzing Smart Library and Book Café data using React, Vite, and Chart.js. Designed to display real-time library analytics through the Smart Library API.",
+    technologies: ["React", "Vite", "Chart.js", "REST API"],
+    status: "In progress",
+    link: "https://github.com/wubalemkifle6-pixel/my-portfolio/tree/main/smart-library-dashboard",
   liveDemo: "https://smart-library-sql-analysis.vercel.app/",
   },
+
   {
     number: "05",
   name: "Student Performance Prediction",
