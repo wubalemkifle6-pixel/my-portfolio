@@ -20,7 +20,7 @@ const projects = [
     technologies: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle"],
     status: "In progress",
     link: "https://github.com/wubalemkifle6-pixel/smart-library-caf-system",
-    liveDemo: "https://smart-library-caf-system-t37b.vercel.app/",
+    liveDemo: "https://smart-library-caf-system.vercel.app/",
   },
   {
     number: "02",
@@ -43,6 +43,7 @@ const projects = [
     technologies: ["Java", "RMI", "Windows Server"],
     status: "Group project",
     link: "https://github.com/wubalemkifle6-pixel/sydro",
+
   },
   {
   number: "04",
@@ -54,6 +55,7 @@ const projects = [
   technologies: ["PostgreSQL", "SQL", "Data Analysis"],
   status: "Completed",
   link: "https://github.com/wubalemkifle6-pixel/smart-library-sql-analysis",
+  liveDemo: "https://smart-library-sql-analysis.vercel.app/",
   },
   {
     number: "05",
